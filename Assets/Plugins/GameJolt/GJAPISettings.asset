@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9badd6626894dc459f92a91d0bd95fa, type: 3}
   m_Name: GJAPISettings
   m_EditorClassIdentifier: 
-  gameId: 0
-  privateKey: 
+  gameId: 1128627
+  privateKey: 31cd2b84852df55c700182bc15a5bd13
   timeout: 10
   autoPing: 1
   autoSignInOutMessage: 0

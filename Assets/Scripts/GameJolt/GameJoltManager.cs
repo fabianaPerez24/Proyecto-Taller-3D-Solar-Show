@@ -176,7 +176,18 @@ public class GameJoltManager : MonoBehaviour
     {
         try
         {
-            if (Ventanas != null) Ventanas.ShowTrophies();
+            if (Ventanas == null) return;
+
+            if (Conectado)
+            {
+                Ventanas.ShowTrophies();
+                return;
+            }
+
+            Ventanas.ShowSignIn(exito =>
+            {
+                if (exito && Ventanas != null) Ventanas.ShowTrophies();
+            });
         }
         catch (Exception ex)
         {
