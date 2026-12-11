@@ -1,0 +1,22 @@
+Fabiana Perez
+Usuario de Git: fabianaPerez24
+Tareas:
+- Sistema de localización
+- Graph Toolkit
+- Estructuras de datos: pilas y colas
+- Manejo de excepciones en su parte
+- Video final de gameplay
+
+Nicoll De Coll
+Usuario de Git: michitaa
+Tareas:
+- Los 2 rankings
+- Integración con GameJolt
+- Trofeos (mínimo 10)
+- Listas enlazadas y árboles binarios para los rankings
+- Video final de gameplay
+
+Compartido:
+- Diagrama de clases
+- Clases base, herencia, polimorfismo, interfaces y clases abstractas
+- Configuración de GitFlow
