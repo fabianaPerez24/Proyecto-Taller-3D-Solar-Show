@@ -5,6 +5,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Localization.Settings;
+using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.UI;
 
 public class Dialogo : MonoBehaviour
@@ -112,9 +113,27 @@ public class Dialogo : MonoBehaviour
         }
 
         NormalDialogueText.text = string.Empty;
-        var op = LocalizationSettings.StringDatabase.GetLocalizedStringAsync("Idioma", _currentNode.KeyID);
-        yield return op.Task;
-        string DialogueLenguaje = string.IsNullOrEmpty(op.Result) ? _currentNode.DialogueText : op.Result;
+        string DialogueLenguaje = _currentNode.DialogueText ?? string.Empty;
+        if (!string.IsNullOrEmpty(_currentNode.KeyID))
+        {
+            AsyncOperationHandle<string> op = default(AsyncOperationHandle<string>);
+            bool pedido = false;
+            try
+            {
+                op = LocalizationSettings.StringDatabase.GetLocalizedStringAsync("Idioma", _currentNode.KeyID);
+                pedido = true;
+            }
+            catch (Exception ex)
+            {
+                Debug.LogWarning("Dialogo: no se pudo pedir la traduccion. " + ex.Message);
+            }
+
+            if (pedido)
+            {
+                yield return op;
+                if (op.IsValid() && op.Status == AsyncOperationStatus.Succeeded && TraduccionValida(op.Result)) DialogueLenguaje = op.Result;
+            }
+        }
         foreach (char ch in DialogueLenguaje)
         {
             NormalDialogueText.text += ch;
@@ -123,6 +142,11 @@ public class Dialogo : MonoBehaviour
         NextDialogueLine();
     }
   
+    private static bool TraduccionValida(string texto)
+    {
+        return !string.IsNullOrEmpty(texto) && !texto.StartsWith("No translation found");
+    }
+
     private IEnumerator LastDialogue()
     {
         didDialogueStart = false;

@@ -101,9 +101,20 @@ public class DialogueManager : MonoBehaviour
     }
     private async Awaitable<string> GetText(RuntimeDialogueNode line)
     {
-        var op = LocalizationSettings.StringDatabase.GetLocalizedStringAsync("", line.KeyID);
-        await op.Task;
-        return string.IsNullOrEmpty(op.Result) ? line.DialogueText : op.Result;
+        string original = line.DialogueText ?? string.Empty;
+        if (string.IsNullOrEmpty(line.KeyID)) return original;
+        try
+        {
+            var op = LocalizationSettings.StringDatabase.GetLocalizedStringAsync("Idioma", line.KeyID);
+            await op.Task;
+            string texto = op.Result;
+            return string.IsNullOrEmpty(texto) || texto.StartsWith("No translation found") ? original : texto;
+        }
+        catch (System.Exception ex)
+        {
+            Debug.LogWarning("DialogueManager: no se pudo traducir. " + ex.Message);
+            return original;
+        }
     }
 
     private void EndDialogue()
