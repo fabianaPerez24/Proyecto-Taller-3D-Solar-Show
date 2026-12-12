@@ -1,17 +1,12 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Localization.Settings;
 using UnityEngine.UI;
 
-[System.Serializable]
-public struct Dialogue
-{
-    public Sprite sprite;
-    public string CharName;
-    [TextArea(4, 6)] public string line;
-}
 public class Dialogo : MonoBehaviour
 {
     private bool didDialogueStart;
@@ -25,7 +20,11 @@ public class Dialogo : MonoBehaviour
     [SerializeField] private Image Imagen;
 
     [Header("Dialogos")]
-    [SerializeField] private Dialogue[] dialogueLine;
+    public RuntimeDialogueGraph RuntimeGraph;
+
+    private Dictionary<string, RuntimeDialogueNode> _nodeLookup = new Dictionary<string, RuntimeDialogueNode>();
+    private RuntimeDialogueNode _currentNode;
+    //[SerializeField] private Dialogue[] dialogueLine;
 
     [Header("Eventos")]
     [SerializeField] UnityEvent OntriggerEnter;
@@ -40,25 +39,15 @@ public class Dialogo : MonoBehaviour
     public AudioClip niftyVoice;
     public AudioClip Qwarkvoice;
     public AudioSource Robotvoice;
-    void Update()
+
+
+    void Start()
     {
-        if (didDialogueStart)
+        foreach (var node in RuntimeGraph.AllNodes)
         {
-
-            if (NormalDialogueText.text == dialogueLine[lineaIndex].line)
-            {
-                NextDialogueLine();
-            }
-            //else
-            //{ 
-            //    StopAllCoroutines(); 
-            //    dialogueText.text = dialogueLine[lineaIndex].line;
-            //}
+            _nodeLookup[node.NodeID] = node;
         }
-
-        if (lineaIndex == dialogueLine.Length) DialogueEndEvent.Invoke();
     }
-
     public void StartDialogue()
     {
         didDialogueStart = true;
@@ -67,39 +56,55 @@ public class Dialogo : MonoBehaviour
 
         if (CanChangeTime) Time.timeScale = TimeScale; //afecta en el movimiento del player
 
-        StartCoroutine(ShowLine());
+        StartCoroutine(ShowLine(RuntimeGraph.EntryNodeID));
 
     }
 
     private void NextDialogueLine()
     {
         lineaIndex++;
-        if (lineaIndex < dialogueLine.Length)
+        if (lineaIndex < _nodeLookup.Count)
         {
-            StartCoroutine(ShowLine());
+            if (_currentNode != null)
+            {
+
+                StartCoroutine(ShowLine(_currentNode.NextNodeID));
+
+            }
+            else
+            {
+
+                StartCoroutine(LastDialogue());
+                DialogueEndEvent.Invoke();
+            }
         }
 
         else
         {
             StartCoroutine(LastDialogue());
+            DialogueEndEvent.Invoke();
         }
     }
 
-    private IEnumerator ShowLine()
+    private IEnumerator ShowLine(string NodeID)
     {
         if (lineaIndex != 0) yield return new WaitForSecondsRealtime(1f);
+        if (_nodeLookup.TryGetValue(NodeID, out _currentNode) == false)
+        {
+            NextDialogueLine();
+            yield break;
+        }
+        Imagen.sprite = _currentNode.SpriteCharacter;
+        NameText.text = _currentNode.SpeakerName;
 
-        Imagen.sprite = dialogueLine[lineaIndex].sprite;
-        NameText.text = dialogueLine[lineaIndex].CharName;
-
-        if(dialogueLine[lineaIndex].CharName == "Nifty")
+        if (_currentNode.SpeakerName == "Nifty")
         {
             Robotvoice.clip = niftyVoice;
 
             Robotvoice.Play();
         }
 
-        if(dialogueLine[lineaIndex].CharName == "Qwark")
+        if (_currentNode.SpeakerName == "Qwark")
         {
             Robotvoice.clip = Qwarkvoice;
 
@@ -107,20 +112,23 @@ public class Dialogo : MonoBehaviour
         }
 
         NormalDialogueText.text = string.Empty;
-
-        foreach (char ch in dialogueLine[lineaIndex].line)
+        var op = LocalizationSettings.StringDatabase.GetLocalizedStringAsync("Idioma", _currentNode.KeyID);
+        yield return op.Task;
+        string DialogueLenguaje = string.IsNullOrEmpty(op.Result) ? _currentNode.DialogueText : op.Result;
+        foreach (char ch in DialogueLenguaje)
         {
             NormalDialogueText.text += ch;
             yield return new WaitForSecondsRealtime(typingTime);
         }
+        NextDialogueLine();
     }
-
+  
     private IEnumerator LastDialogue()
     {
         didDialogueStart = false;
         yield return new WaitForSecondsRealtime(2.5f);
 
-        if(canDisableCanva) dialoguePanel.SetActive(false);
+        if (canDisableCanva) dialoguePanel.SetActive(false);
 
         Time.timeScale = 1f;
 
@@ -131,16 +139,15 @@ public class Dialogo : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if(other.gameObject.CompareTag("Player"))
+        if (other.gameObject.CompareTag("Player"))
         {
             if (!didDialogueStart)
             {
                 StartDialogue();
 
-                if(OntriggerEnter != null)
-                OntriggerEnter.Invoke();
+                if (OntriggerEnter != null)
+                    OntriggerEnter.Invoke();
             }
         }
     }
-
 }
