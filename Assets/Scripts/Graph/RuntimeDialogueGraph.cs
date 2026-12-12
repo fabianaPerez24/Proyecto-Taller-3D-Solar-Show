@@ -15,6 +15,7 @@ public class RuntimeDialogueNode
     public string DialogueText;
     public string NextNodeID;
     public Sprite SpriteCharacter;
+    public string KeyID;
 
     public List<ChoiceData> Choices = new List<ChoiceData>();
 }

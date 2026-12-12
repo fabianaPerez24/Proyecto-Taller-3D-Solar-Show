@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Idioma_es-PE
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: es-PE
+  m_SharedData: {fileID: 11400000, guid: bd43505a33b734f459166b7aa00369ea, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 46315708416
+    m_Localized: BIENVENIDO A SOLAR SLAUGHTER SHOW!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 360875925504
+    m_Localized: "El show donde competir\xE1n por sus vidas y por la de su planeta,"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 430077747200
+    m_Localized: ' organizado por nuestro jefe...!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 499036299264
+    m_Localized: EL DEVORADOR DE MUNDOS!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 551238606848
+    m_Localized: "Soy su presentador, Qwark! Y conmigo est\xE1 la siempre alegre
+      Nifty, nuestra querida amiga estelar.\""
+    m_Metadata:
+      m_Items: []
+  - m_Id: 621233152000
+    m_Localized: "Hola, universo! Estoy tan emocionada de estar aqu\xED, Qwark!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 666556801024
+    m_Localized: "El espect\xE1culo de hoy va a ser gal\xE1ctico!"
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

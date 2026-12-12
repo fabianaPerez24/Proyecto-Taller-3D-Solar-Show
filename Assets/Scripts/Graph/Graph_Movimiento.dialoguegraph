@@ -19,6 +19,18 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+    - rid: 24576559775744080
+      type: {class: 'Constant`1[[System.String, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: Unity.GraphToolkit.Internal.Editor}
+      data:
+        m_Value: 
+    - rid: 24576559775744081
+      type: {class: 'Constant`1[[System.String, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: Unity.GraphToolkit.Internal.Editor}
+      data:
+        m_Value: 
+    - rid: 24576559775744082
+      type: {class: 'Constant`1[[System.String, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: Unity.GraphToolkit.Internal.Editor}
+      data:
+        m_Value: 
     - rid: 2440301234942378276
       type: {class: GraphModelImp, ns: Unity.GraphToolkit.Editor.Implementation, asm: Unity.GraphToolkit.Editor}
       data:
@@ -297,10 +309,12 @@ MonoBehaviour:
           - Speaker
           - SpriteCharacter
           - Dialogue
+          - KeyID
           m_ValueList:
           - rid: 2440301234942378292
           - rid: 2440301234942378293
           - rid: 2440301234942378294
+          - rid: 24576559775744080
         m_InputPortInfos:
           expandedPortsById:
             m_KeyList: []
@@ -705,10 +719,12 @@ MonoBehaviour:
           - Speaker
           - SpriteCharacter
           - Dialogue
+          - KeyID
           m_ValueList:
           - rid: 2440301234942378316
           - rid: 2440301234942378317
           - rid: 2440301234942378318
+          - rid: 24576559775744081
         m_InputPortInfos:
           expandedPortsById:
             m_KeyList: []
@@ -824,10 +840,12 @@ MonoBehaviour:
           - Speaker
           - SpriteCharacter
           - Dialogue
+          - KeyID
           m_ValueList:
           - rid: 2440301234942378338
           - rid: 2440301234942378339
           - rid: 2440301234942378340
+          - rid: 24576559775744082
         m_InputPortInfos:
           expandedPortsById:
             m_KeyList: []

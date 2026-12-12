@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Localization.Settings;
 using UnityEngine.UI;
 
 public class Dialogo : MonoBehaviour
@@ -111,15 +112,17 @@ public class Dialogo : MonoBehaviour
         }
 
         NormalDialogueText.text = string.Empty;
-
-        foreach (char ch in _currentNode.DialogueText)
+        var op = LocalizationSettings.StringDatabase.GetLocalizedStringAsync("Idioma", _currentNode.KeyID);
+        yield return op.Task;
+        string DialogueLenguaje = string.IsNullOrEmpty(op.Result) ? _currentNode.DialogueText : op.Result;
+        foreach (char ch in DialogueLenguaje)
         {
             NormalDialogueText.text += ch;
             yield return new WaitForSecondsRealtime(typingTime);
         }
         NextDialogueLine();
     }
-
+  
     private IEnumerator LastDialogue()
     {
         didDialogueStart = false;

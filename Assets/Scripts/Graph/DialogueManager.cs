@@ -3,6 +3,8 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 
 public class DialogueManager : MonoBehaviour
 {
@@ -50,7 +52,7 @@ public class DialogueManager : MonoBehaviour
             }
         }
     }
-    private void ShowNode(string nodeID)
+    private async void ShowNode(string nodeID)
     {
         if(!_nodeLookup.ContainsKey(nodeID))
         {
@@ -61,7 +63,8 @@ public class DialogueManager : MonoBehaviour
 
         DialoguePanel.SetActive(true);
         SpeakerNameText.SetText(_currentNode.SpeakerName);
-        DialogueText.SetText(_currentNode.DialogueText);
+        string DialogueLenguaje = await GetText(_currentNode);
+        DialogueText.SetText(DialogueLenguaje);
 
         foreach (Transform child in ChoiceButtonContainer)
         {
@@ -95,6 +98,12 @@ public class DialogueManager : MonoBehaviour
                 }
         }
     }
+    }
+    private async Awaitable<string> GetText(RuntimeDialogueNode line)
+    {
+        var op = LocalizationSettings.StringDatabase.GetLocalizedStringAsync("", line.KeyID);
+        await op.Task;
+        return string.IsNullOrEmpty(op.Result) ? line.DialogueText : op.Result;
     }
 
     private void EndDialogue()

@@ -32,6 +32,7 @@ public class DialogueNode : Node
         context.AddInputPort<string>("Speaker").Build();
         context.AddInputPort<Sprite>("SpriteCharacter").Build();
         context.AddInputPort<string>("Dialogue").Build();
+        context.AddInputPort<string>("KeyID").Build();
 
 
     }
@@ -46,6 +47,7 @@ public class ChoiceNode : Node
 
         context.AddInputPort<string>("Speaker").Build();
         context.AddInputPort<string>("Dialogue").Build();
+        context.AddInputPort<string>("KeyID").Build();
 
         var option = GetNodeOptionByName(optionID);
         option.TryGetValue(out int portCount);

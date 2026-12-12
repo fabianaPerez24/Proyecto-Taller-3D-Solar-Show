@@ -52,7 +52,7 @@ public class DialogueGraphImporter : ScriptedImporter
         runtimeNode.SpeakerName = GetPortValue<string>(node.GetInputPortByName("Speaker"));
         runtimeNode.DialogueText = GetPortValue<string>(node.GetInputPortByName("Dialogue"));
         runtimeNode.SpriteCharacter = GetPortValue<Sprite>(node.GetInputPortByName("SpriteCharacter"));
-
+        runtimeNode.KeyID = GetPortValue<string>(node.GetInputPortByName("KeyID"));
 
         var nextNodePort = node.GetOutputPortByName("out")?.firstConnectedPort;
         if (nextNodePort != null)

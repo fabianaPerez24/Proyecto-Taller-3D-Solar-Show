@@ -19,6 +19,34 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+    - rid: 24576559775744083
+      type: {class: 'Constant`1[[System.String, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: Unity.GraphToolkit.Internal.Editor}
+      data:
+        m_Value: Dialogo1
+    - rid: 24576559775744084
+      type: {class: 'Constant`1[[System.String, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: Unity.GraphToolkit.Internal.Editor}
+      data:
+        m_Value: Dialogo2
+    - rid: 24576559775744085
+      type: {class: 'Constant`1[[System.String, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: Unity.GraphToolkit.Internal.Editor}
+      data:
+        m_Value: Dialogo3
+    - rid: 24576559775744086
+      type: {class: 'Constant`1[[System.String, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: Unity.GraphToolkit.Internal.Editor}
+      data:
+        m_Value: Dialogo4
+    - rid: 24576559775744087
+      type: {class: 'Constant`1[[System.String, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: Unity.GraphToolkit.Internal.Editor}
+      data:
+        m_Value: Dialogo5
+    - rid: 24576559775744088
+      type: {class: 'Constant`1[[System.String, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: Unity.GraphToolkit.Internal.Editor}
+      data:
+        m_Value: Dialogo6
+    - rid: 24576559775744089
+      type: {class: 'Constant`1[[System.String, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: Unity.GraphToolkit.Internal.Editor}
+      data:
+        m_Value: Dialogo7
     - rid: 2440301234942378179
       type: {class: 'Constant`1[[UnityEngine.Sprite, UnityEngine.CoreModule]]', ns: Unity.GraphToolkit.Editor, asm: Unity.GraphToolkit.Internal.Editor}
       data:
@@ -144,10 +172,12 @@ MonoBehaviour:
           - Speaker
           - Dialogue
           - SpriteCharacter
+          - KeyID
           m_ValueList:
           - rid: 2440301234942378187
           - rid: 2440301234942378188
           - rid: 2440301234942378189
+          - rid: 24576559775744085
         m_InputPortInfos:
           expandedPortsById:
             m_KeyList: []
@@ -396,10 +426,12 @@ MonoBehaviour:
           - Speaker
           - Dialogue
           - SpriteCharacter
+          - KeyID
           m_ValueList:
           - rid: 2440301234942378217
           - rid: 2440301234942378218
           - rid: 2440301234942378219
+          - rid: 24576559775744086
         m_InputPortInfos:
           expandedPortsById:
             m_KeyList: []
@@ -690,10 +722,12 @@ MonoBehaviour:
           - Speaker
           - SpriteCharacter
           - Dialogue
+          - KeyID
           m_ValueList:
           - rid: 2440301234942378231
           - rid: 2440301234942378232
           - rid: 2440301234942378233
+          - rid: 24576559775744087
         m_InputPortInfos:
           expandedPortsById:
             m_KeyList: []
@@ -905,7 +939,7 @@ MonoBehaviour:
           serializedVersion: 2
           Hash: b1b9dcf86a19861bac32e328e86d15c5
         m_Version: 2
-        m_Position: {x: 1454.0774, y: -83.949295}
+        m_Position: {x: 1446.2439, y: -80.032486}
         m_Title: DialogueNode
         m_Tooltip: 
         m_NodePreviewModel:
@@ -916,10 +950,12 @@ MonoBehaviour:
           - Speaker
           - SpriteCharacter
           - Dialogue
+          - KeyID
           m_ValueList:
           - rid: 2440301234942378248
           - rid: 2440301234942378249
           - rid: 2440301234942378250
+          - rid: 24576559775744088
         m_InputPortInfos:
           expandedPortsById:
             m_KeyList: []
@@ -1195,10 +1231,12 @@ MonoBehaviour:
           - Speaker
           - SpriteCharacter
           - Dialogue
+          - KeyID
           m_ValueList:
           - rid: 2440301234942378271
           - rid: 2440301234942378272
           - rid: 2440301234942378273
+          - rid: 24576559775744089
         m_InputPortInfos:
           expandedPortsById:
             m_KeyList: []
@@ -2067,10 +2105,12 @@ MonoBehaviour:
           - Speaker
           - Dialogue
           - SpriteCharacter
+          - KeyID
           m_ValueList:
           - rid: 6345172235388977235
           - rid: 6345172235388977236
           - rid: 2440301234942378179
+          - rid: 24576559775744083
         m_InputPortInfos:
           expandedPortsById:
             m_KeyList: []
@@ -2150,10 +2190,12 @@ MonoBehaviour:
           - Speaker
           - Dialogue
           - SpriteCharacter
+          - KeyID
           m_ValueList:
           - rid: 6345172235388977240
           - rid: 6345172235388977241
           - rid: 2440301234942378180
+          - rid: 24576559775744084
         m_InputPortInfos:
           expandedPortsById:
             m_KeyList: []
