@@ -43,6 +43,42 @@ MonoBehaviour:
     m_Key: Dialogo7
     m_Metadata:
       m_Items: []
+  - m_Id: 910000000001
+    m_Key: Menu_Jugar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 910000000002
+    m_Key: Menu_Niveles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 910000000003
+    m_Key: Menu_Opciones
+    m_Metadata:
+      m_Items: []
+  - m_Id: 910000000004
+    m_Key: Menu_Salir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 910000000005
+    m_Key: Menu_Ingresar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 910000000006
+    m_Key: Menu_Rankings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 910000000007
+    m_Key: Menu_Trofeos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 910000000008
+    m_Key: Menu_Idioma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 910000000009
+    m_Key: Juego_Vuelta
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

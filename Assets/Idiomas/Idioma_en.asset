@@ -48,6 +48,42 @@ MonoBehaviour:
     m_Localized: "Today\u2019s show is going to be out of this world!"
     m_Metadata:
       m_Items: []
+  - m_Id: 910000000001
+    m_Localized: 'Play'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 910000000002
+    m_Localized: 'Levels'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 910000000003
+    m_Localized: 'Options'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 910000000004
+    m_Localized: 'Exit'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 910000000005
+    m_Localized: 'Sign in'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 910000000006
+    m_Localized: 'Scores'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 910000000007
+    m_Localized: 'Trophies'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 910000000008
+    m_Localized: 'English'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 910000000009
+    m_Localized: 'Lap'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

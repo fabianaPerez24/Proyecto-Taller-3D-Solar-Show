@@ -47,6 +47,42 @@ MonoBehaviour:
     m_Localized: "El espect\xE1culo de hoy va a ser gal\xE1ctico!"
     m_Metadata:
       m_Items: []
+  - m_Id: 910000000001
+    m_Localized: 'Jugar'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 910000000002
+    m_Localized: 'Niveles'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 910000000003
+    m_Localized: 'Opciones'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 910000000004
+    m_Localized: 'Salir'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 910000000005
+    m_Localized: 'Ingresar'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 910000000006
+    m_Localized: 'Rankings'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 910000000007
+    m_Localized: 'Trofeos'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 910000000008
+    m_Localized: 'Español'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 910000000009
+    m_Localized: 'Vuelta'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
