@@ -1,24 +1,34 @@
-using System.Collections;
-using System.Collections.Generic;
+using System;
 using UnityEngine;
 
 public class FallDetection : MonoBehaviour
 {
+    [SerializeField] private float distanciaDetras = 10f;
+    [SerializeField] private float energiaPerdida = 10f;
+
     private void OnTriggerEnter(Collider other)
     {
-        if(other.CompareTag("Player"))
+        if (!other.CompareTag("Player")) return;
+
+        try
         {
-            Transform checkpoint = ListaDeCheckpoints.Instance.GetLastCheckpoint().transform;
-            other.transform.position = checkpoint.position- checkpoint.forward*10;
+            ListaDeCheckpoints lista = ListaDeCheckpoints.Instance;
+            GameObject ultimo = lista != null ? lista.GetLastCheckpoint() : null;
+            if (ultimo == null) return;
 
-            other.transform.forward=checkpoint.forward;
+            Transform checkpoint = ultimo.transform;
+            other.transform.position = checkpoint.position - checkpoint.forward * distanciaDetras;
+            other.transform.forward = checkpoint.forward;
 
-            if(other.GetComponent<ControlDeVida>() != null)
-            {
-                other.GetComponent<ControlDeVida>().GetDamage = true;
-            }
-            
-            other.GetComponent<Turbo>().GestionarEnergia(10);
+            ControlDeVida vida = other.GetComponent<ControlDeVida>();
+            if (vida != null) vida.GetDamage = true;
+
+            Turbo turbo = other.GetComponent<Turbo>();
+            if (turbo != null) turbo.GestionarEnergia(energiaPerdida);
+        }
+        catch (Exception ex)
+        {
+            Debug.LogWarning("FallDetection: no se pudo reaparecer al jugador. " + ex.Message);
         }
     }
 }

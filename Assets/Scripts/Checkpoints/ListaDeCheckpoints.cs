@@ -19,6 +19,10 @@ public class ListaDeCheckpoints : MonoBehaviour
 
     [SerializeField] GameManager gameManager;
 
+    private readonly Stack<GameObject> historial = new Stack<GameObject>();
+
+    public int CheckpointsRecorridos { get { return historial.Count; } }
+
     public static ListaDeCheckpoints Instance {  get { return instance; } }
     public void Start()
     {
@@ -47,13 +51,17 @@ public class ListaDeCheckpoints : MonoBehaviour
     }
     public GameObject GetLastCheckpoint()
     {
-        return Aros[Aros.Count - 1];
+        while (historial.Count > 0 && historial.Peek() == null) historial.Pop();
+        if (historial.Count > 0) return historial.Peek();
+        return Aros != null && Aros.Count > 0 ? Aros[Aros.Count - 1] : null;
     }
 
     public void Collected(GameObject obj)
     {
+        if (Aros == null || Aros.Count == 0 || obj == null) return;
         if (obj == Aros[0])
         {
+            historial.Push(obj);
             Aros.Remove(obj);
            // obj.GetComponent<MeshRenderer>().material = normal;
             //Aros[0].GetComponent<MeshRenderer>().material = next;
